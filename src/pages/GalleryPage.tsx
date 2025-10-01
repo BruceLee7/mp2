@@ -10,44 +10,41 @@ export default function GalleryPage() {
   const [loading, setLoading] = useState(false);
   const { setSeq } = useResultSeq();
 
-  async function load() {
-    setLoading(true);
-
-    const r = await searchArtworks("", 48, 0, { has_image: true });
-
-    let artworks = r.items;
-
-    if (filter === "authorAtoM") {
-      artworks = artworks.filter(
-        (a) =>
-          a.artist_title &&
-          /^[A-M]/i.test(a.artist_title.trim().charAt(0))
-      );
-    } else if (filter === "authorNtoZ") {
-      artworks = artworks.filter(
-        (a) =>
-          a.artist_title &&
-          /^[N-Z]/i.test(a.artist_title.trim().charAt(0))
-      );
-    } else if (filter === "titleAtoM") {
-      artworks = artworks.filter(
-        (a) => a.title && /^[A-M]/i.test(a.title.trim().charAt(0))
-      );
-    } else if (filter === "titleNtoZ") {
-      artworks = artworks.filter(
-        (a) => a.title && /^[N-Z]/i.test(a.title.trim().charAt(0))
-      );
-    }
-
-    setItems(artworks);
-    setSeq(artworks.map((i) => i.id));
-    sessionStorage.setItem("seq", JSON.stringify(artworks.map((i) => i.id)));
-    setLoading(false);
-  }
-
   useEffect(() => {
-    load();
-  }, [filter]);
+    (async () => {
+      setLoading(true);
+
+      const r = await searchArtworks("", 48, 0, { has_image: true });
+
+      let artworks = r.items;
+
+      if (filter === "authorAtoM") {
+        artworks = artworks.filter(
+          (a) => a.artist_title && /^[A-M]/i.test(a.artist_title.trim().charAt(0))
+        );
+      } else if (filter === "authorNtoZ") {
+        artworks = artworks.filter(
+          (a) => a.artist_title && /^[N-Z]/i.test(a.artist_title.trim().charAt(0))
+        );
+      }
+
+      else if (filter === "titleAtoM") {
+        artworks = artworks.filter(
+          (a) => a.title && /^[A-M]/i.test(a.title.trim().charAt(0))
+        );
+      } else if (filter === "titleNtoZ") {
+        artworks = artworks.filter(
+          (a) => a.title && /^[N-Z]/i.test(a.title.trim().charAt(0))
+        );
+      }
+
+      setItems(artworks);
+      setSeq(artworks.map((i) => i.id));
+      sessionStorage.setItem("seq", JSON.stringify(artworks.map((i) => i.id)));
+
+      setLoading(false);
+    })();
+  }, [filter, setSeq]);
 
   return (
     <div>
@@ -57,10 +54,7 @@ export default function GalleryPage() {
       <div style={{ marginBottom: "16px" }}>
         <label>
           Filter:{" "}
-          <select
-            value={filter}
-            onChange={(e) => setFilter(e.target.value)}
-          >
+          <select value={filter} onChange={(e) => setFilter(e.target.value)}>
             <option value="all">All</option>
             <option value="authorAtoM">Author A–M</option>
             <option value="authorNtoZ">Author N–Z</option>
