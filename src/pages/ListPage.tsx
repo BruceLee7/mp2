@@ -76,7 +76,7 @@ export default function ListPage() {
         <ul className={card.list}>
           {sorted.map((a) => (
             <li key={a.id} className={card.row}>
-              {/* 点击图片 → 跳详情 */}
+              {}
               <Link to={`/detail/${a.id}`}>
                 <img
                   className={card.rowthumb}
@@ -86,7 +86,7 @@ export default function ListPage() {
               </Link>
 
               <div className={card.left}>
-                {/* 点击标题 → 跳详情 */}
+                {}
                 <div className={card.title}>
                   <Link to={`/detail/${a.id}`} className={card.titlelink}>
                     {a.title}
@@ -97,7 +97,7 @@ export default function ListPage() {
                 </div>
               </div>
 
-              {/* 原来的按钮 */}
+              {}
               <Link to={`/detail/${a.id}`} className={card.link}>
                 Details ➜
               </Link>

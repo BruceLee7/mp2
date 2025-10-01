@@ -17,7 +17,6 @@ export default function GalleryPage() {
 
     let artworks = r.items;
 
-    // ⭐ 本地 filter 逻辑
     if (filter === "authorAtoM") {
       artworks = artworks.filter(
         (a) =>
@@ -54,7 +53,7 @@ export default function GalleryPage() {
     <div>
       <h1>Gallery</h1>
 
-      {/* ⭐ Filter 下拉菜单 */}
+      {}
       <div style={{ marginBottom: "16px" }}>
         <label>
           Filter:{" "}

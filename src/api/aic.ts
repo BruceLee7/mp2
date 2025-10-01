@@ -36,11 +36,10 @@ export async function getArtwork(id: string | number) {
 }
 
 /**
- * 搜索作品（支持 facets）
- * @param q 搜索关键词
- * @param limit 每页数量
- * @param from 偏移
- * @param filters 附加过滤条件
+ * @param q 
+ * @param limit 
+ * @param from 
+ * @param filters 
  */
 export async function searchArtworks(
   q: string,
@@ -53,7 +52,7 @@ export async function searchArtworks(
     size: limit,
     from,
     fields: "id,title,image_id,artist_title,date_display,department_title",
-    facets: "department_title",   // ⭐ 要求返回部门分类
+    facets: "department_title",  
     ...filters,
   };
 
